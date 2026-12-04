@@ -1,0 +1,229 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidTamerRank(rank) {
+      return rank in ['ROOKIE_TAMER', 'BRONZE_TAMER', 'SILVER_TAMER', 'GOLD_TAMER', 'MASTER_TAMER'];
+    }
+
+    function isValidStage(stage) {
+      return stage in ['FRESH', 'IN_TRAINING', 'ROOKIE', 'CHAMPION', 'ULTIMATE', 'MEGA'];
+    }
+
+    function isValidTamerProfile(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'displayName', 'tamerRank', 'totalWins', 'totalLosses',
+          'totalBattles', 'totalMealsFed', 'totalTrainings', 'totalEvolutions',
+          'unlockedSpeciesCount', 'activePartnerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId', 'displayName', 'tamerRank', 'totalWins', 'totalLosses',
+          'totalBattles', 'totalMealsFed', 'totalTrainings', 'totalEvolutions',
+          'unlockedSpeciesCount', 'activePartnerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.userId is string && data.userId == userId &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 50 &&
+        data.tamerRank is string && isValidTamerRank(data.tamerRank) &&
+        data.totalWins is int && data.totalWins >= 0 && data.totalWins <= 100000 &&
+        data.totalLosses is int && data.totalLosses >= 0 && data.totalLosses <= 100000 &&
+        data.totalBattles is int && data.totalBattles >= 0 && data.totalBattles <= 200000 &&
+        data.totalMealsFed is int && data.totalMealsFed >= 0 && data.totalMealsFed <= 1000000 &&
+        data.totalTrainings is int && data.totalTrainings >= 0 && data.totalTrainings <= 1000000 &&
+        data.totalEvolutions is int && data.totalEvolutions >= 0 && data.totalEvolutions <= 10000 &&
+        data.unlockedSpeciesCount is int && data.unlockedSpeciesCount >= 1 && data.unlockedSpeciesCount <= 50 &&
+        data.activePartnerId is string && data.activePartnerId.size() >= 1 && data.activePartnerId.size() <= 64 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidDigimonPartner(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'speciesId', 'nickname', 'stage', 'level', 'xp',
+          'hunger', 'happiness', 'energy', 'hygiene', 'discipline',
+          'strength', 'agility', 'defense', 'wins', 'losses',
+          'battlesFought', 'trainingCount', 'mealsFed', 'careMistakes',
+          'poopCount', 'sleeping', 'sick', 'evolutionsCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId', 'speciesId', 'nickname', 'stage', 'level', 'xp',
+          'hunger', 'happiness', 'energy', 'hygiene', 'discipline',
+          'strength', 'agility', 'defense', 'wins', 'losses',
+          'battlesFought', 'trainingCount', 'mealsFed', 'careMistakes',
+          'poopCount', 'sleeping', 'sick', 'evolutionsCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.userId is string && data.userId == userId &&
+        data.speciesId is string && data.speciesId.size() >= 2 && data.speciesId.size() <= 40 &&
+        data.nickname is string && data.nickname.size() >= 1 && data.nickname.size() <= 30 &&
+        data.stage is string && isValidStage(data.stage) &&
+        data.level is int && data.level >= 1 && data.level <= 99 &&
+        data.xp is int && data.xp >= 0 && data.xp <= 1000000 &&
+        data.hunger is int && data.hunger >= 0 && data.hunger <= 100 &&
+        data.happiness is int && data.happiness >= 0 && data.happiness <= 100 &&
+        data.energy is int && data.energy >= 0 && data.energy <= 100 &&
+        data.hygiene is int && data.hygiene >= 0 && data.hygiene <= 100 &&
+        data.discipline is int && data.discipline >= 0 && data.discipline <= 100 &&
+        data.strength is int && data.strength >= 1 && data.strength <= 9999 &&
+        data.agility is int && data.agility >= 1 && data.agility <= 9999 &&
+        data.defense is int && data.defense >= 1 && data.defense <= 9999 &&
+        data.wins is int && data.wins >= 0 && data.wins <= 100000 &&
+        data.losses is int && data.losses >= 0 && data.losses <= 100000 &&
+        data.battlesFought is int && data.battlesFought >= 0 && data.battlesFought <= 200000 &&
+        data.trainingCount is int && data.trainingCount >= 0 && data.trainingCount <= 100000 &&
+        data.mealsFed is int && data.mealsFed >= 0 && data.mealsFed <= 100000 &&
+        data.careMistakes is int && data.careMistakes >= 0 && data.careMistakes <= 1000 &&
+        data.poopCount is int && data.poopCount >= 0 && data.poopCount <= 4 &&
+        data.sleeping is bool &&
+        data.sick is bool &&
+        data.evolutionsCount is int && data.evolutionsCount >= 0 && data.evolutionsCount <= 20 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidBattleRecord(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'partnerId', 'partnerSpeciesId', 'partnerName',
+          'opponentSpeciesId', 'opponentName', 'won',
+          'damageDealt', 'damageTaken', 'xpGained', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId', 'partnerId', 'partnerSpeciesId', 'partnerName',
+          'opponentSpeciesId', 'opponentName', 'won',
+          'damageDealt', 'damageTaken', 'xpGained', 'createdAt'
+        ]) &&
+        data.userId is string && data.userId == userId &&
+        data.partnerId is string && data.partnerId.size() >= 1 && data.partnerId.size() <= 64 &&
+        data.partnerSpeciesId is string && data.partnerSpeciesId.size() >= 2 && data.partnerSpeciesId.size() <= 40 &&
+        data.partnerName is string && data.partnerName.size() >= 1 && data.partnerName.size() <= 40 &&
+        data.opponentSpeciesId is string && data.opponentSpeciesId.size() >= 2 && data.opponentSpeciesId.size() <= 40 &&
+        data.opponentName is string && data.opponentName.size() >= 1 && data.opponentName.size() <= 40 &&
+        data.won is bool &&
+        data.damageDealt is int && data.damageDealt >= 0 && data.damageDealt <= 99999 &&
+        data.damageTaken is int && data.damageTaken >= 0 && data.damageTaken <= 99999 &&
+        data.xpGained is int && data.xpGained >= 0 && data.xpGained <= 50000 &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidDigidexEntry(data, userId, speciesId) {
+      return data.keys().hasAll([
+          'userId', 'speciesId', 'timesRaised', 'bestLevel', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'userId', 'speciesId', 'timesRaised', 'bestLevel', 'createdAt', 'updatedAt'
+        ]) &&
+        data.userId is string && data.userId == userId &&
+        data.speciesId is string && data.speciesId == speciesId && data.speciesId.size() >= 2 && data.speciesId.size() <= 40 &&
+        data.timesRaised is int && data.timesRaised >= 1 && data.timesRaised <= 10000 &&
+        data.bestLevel is int && data.bestLevel >= 1 && data.bestLevel <= 99 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidTamerProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidTamerProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'displayName', 'tamerRank', 'totalWins', 'totalLosses',
+                         'totalBattles', 'totalMealsFed', 'totalTrainings',
+                         'totalEvolutions', 'unlockedSpeciesCount', 'activePartnerId', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /partners/{partnerId} {
+        allow get: if isOwner(userId) && isValidId(partnerId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(partnerId) &&
+                         isValidDigimonPartner(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(partnerId) &&
+                         isValidDigimonPartner(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'speciesId', 'nickname', 'stage', 'level', 'xp',
+                           'hunger', 'happiness', 'energy', 'hygiene', 'discipline',
+                           'strength', 'agility', 'defense', 'wins', 'losses',
+                           'battlesFought', 'trainingCount', 'mealsFed', 'careMistakes',
+                           'poopCount', 'sleeping', 'sick', 'evolutionsCount', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(partnerId);
+      }
+
+      match /battles/{battleId} {
+        allow get: if isOwner(userId) && isValidId(battleId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(battleId) &&
+                         isValidBattleRecord(incoming(), userId);
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(battleId);
+      }
+
+      match /digidex/{speciesId} {
+        allow get: if isOwner(userId) && isValidId(speciesId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(speciesId) &&
+                         isValidDigidexEntry(incoming(), userId, speciesId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(speciesId) &&
+                         isValidDigidexEntry(incoming(), userId, speciesId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().speciesId == existing().speciesId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'timesRaised', 'bestLevel', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(speciesId);
+      }
+    }
+  }
+}

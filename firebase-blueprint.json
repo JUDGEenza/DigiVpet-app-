@@ -1,0 +1,319 @@
+{
+  "entities": {
+    "TamerProfile": {
+      "title": "TamerProfile",
+      "description": "Cloud-synced Digivice Tamer account profile and lifetime player statistics.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID of the Tamer."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Tamer display name."
+        },
+        "tamerRank": {
+          "type": "string",
+          "enum": ["ROOKIE_TAMER", "BRONZE_TAMER", "SILVER_TAMER", "GOLD_TAMER", "MASTER_TAMER"],
+          "description": "Current Tamer progression rank."
+        },
+        "totalWins": {
+          "type": "integer",
+          "description": "Lifetime battle victories."
+        },
+        "totalLosses": {
+          "type": "integer",
+          "description": "Lifetime battle defeats."
+        },
+        "totalBattles": {
+          "type": "integer",
+          "description": "Lifetime total battles fought."
+        },
+        "totalMealsFed": {
+          "type": "integer",
+          "description": "Lifetime meals and vitamins fed."
+        },
+        "totalTrainings": {
+          "type": "integer",
+          "description": "Lifetime training sessions completed."
+        },
+        "totalEvolutions": {
+          "type": "integer",
+          "description": "Lifetime Digivolutions triggered."
+        },
+        "unlockedSpeciesCount": {
+          "type": "integer",
+          "description": "Total distinct Digimon species unlocked in Digidex."
+        },
+        "activePartnerId": {
+          "type": "string",
+          "description": "Document ID of the currently active Digimon partner."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the Tamer profile was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the Tamer profile was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "tamerRank",
+        "totalWins",
+        "totalLosses",
+        "totalBattles",
+        "totalMealsFed",
+        "totalTrainings",
+        "totalEvolutions",
+        "unlockedSpeciesCount",
+        "activePartnerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DigimonPartner": {
+      "title": "DigimonPartner",
+      "description": "Raised digital monster companion state, vitals, stats, and evolution milestones.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Tamer UID."
+        },
+        "speciesId": {
+          "type": "string",
+          "description": "Catalog identifier of the Digimon species."
+        },
+        "nickname": {
+          "type": "string",
+          "description": "Custom nickname given to this partner."
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["FRESH", "IN_TRAINING", "ROOKIE", "CHAMPION", "ULTIMATE", "MEGA"],
+          "description": "Current Digivolution stage."
+        },
+        "level": {
+          "type": "integer"
+        },
+        "xp": {
+          "type": "integer"
+        },
+        "hunger": {
+          "type": "integer"
+        },
+        "happiness": {
+          "type": "integer"
+        },
+        "energy": {
+          "type": "integer"
+        },
+        "hygiene": {
+          "type": "integer"
+        },
+        "discipline": {
+          "type": "integer"
+        },
+        "strength": {
+          "type": "integer"
+        },
+        "agility": {
+          "type": "integer"
+        },
+        "defense": {
+          "type": "integer"
+        },
+        "wins": {
+          "type": "integer"
+        },
+        "losses": {
+          "type": "integer"
+        },
+        "battlesFought": {
+          "type": "integer"
+        },
+        "trainingCount": {
+          "type": "integer"
+        },
+        "mealsFed": {
+          "type": "integer"
+        },
+        "careMistakes": {
+          "type": "integer"
+        },
+        "poopCount": {
+          "type": "integer"
+        },
+        "sleeping": {
+          "type": "boolean"
+        },
+        "sick": {
+          "type": "boolean"
+        },
+        "evolutionsCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "speciesId",
+        "nickname",
+        "stage",
+        "level",
+        "xp",
+        "hunger",
+        "happiness",
+        "energy",
+        "hygiene",
+        "discipline",
+        "strength",
+        "agility",
+        "defense",
+        "wins",
+        "losses",
+        "battlesFought",
+        "trainingCount",
+        "mealsFed",
+        "careMistakes",
+        "poopCount",
+        "sleeping",
+        "sick",
+        "evolutionsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BattleRecord": {
+      "title": "BattleRecord",
+      "description": "Immutable battle log entry for cloud-synced combat history.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "partnerId": {
+          "type": "string"
+        },
+        "partnerSpeciesId": {
+          "type": "string"
+        },
+        "partnerName": {
+          "type": "string"
+        },
+        "opponentSpeciesId": {
+          "type": "string"
+        },
+        "opponentName": {
+          "type": "string"
+        },
+        "won": {
+          "type": "boolean"
+        },
+        "damageDealt": {
+          "type": "integer"
+        },
+        "damageTaken": {
+          "type": "integer"
+        },
+        "xpGained": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server battle timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "partnerId",
+        "partnerSpeciesId",
+        "partnerName",
+        "opponentSpeciesId",
+        "opponentName",
+        "won",
+        "damageDealt",
+        "damageTaken",
+        "xpGained",
+        "createdAt"
+      ]
+    },
+    "DigidexEntry": {
+      "title": "DigidexEntry",
+      "description": "Unlocked Digimon species encyclopedia entry for a Tamer.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "speciesId": {
+          "type": "string"
+        },
+        "timesRaised": {
+          "type": "integer"
+        },
+        "bestLevel": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "speciesId",
+        "timesRaised",
+        "bestLevel",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/TamerProfile"
+      },
+      "description": "Tamer profile and lifetime stats owned by the authenticated user."
+    },
+    "/users/{userId}/partners/{partnerId}": {
+      "schema": {
+        "$ref": "#/entities/DigimonPartner"
+      },
+      "description": "Digimon partners raised by the user."
+    },
+    "/users/{userId}/battles/{battleId}": {
+      "schema": {
+        "$ref": "#/entities/BattleRecord"
+      },
+      "description": "Cloud-synced battle logs for the user."
+    },
+    "/users/{userId}/digidex/{speciesId}": {
+      "schema": {
+        "$ref": "#/entities/DigidexEntry"
+      },
+      "description": "Unlocked Digidex entries for the user."
+    }
+  }
+}

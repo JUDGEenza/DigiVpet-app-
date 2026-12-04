@@ -1,0 +1,48 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+
+    <!-- Dark watch dial base -->
+    <path
+        android:fillColor="#FF05080D"
+        android:pathData="M120,0 A120,120 0 1,1 119.99,0 Z" />
+
+    <!-- Outer step & fitness gauge track -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF253420"
+        android:strokeWidth="6"
+        android:pathData="M120,10 A110,110 0 1,1 119.99,10 Z" />
+
+    <!-- Active fitness arc highlight -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF9BBC6F"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:pathData="M120,10 A110,110 0 1,1 32,185" />
+
+    <!-- Retro LCD screen housing -->
+    <path
+        android:fillColor="#FF1A2416"
+        android:strokeColor="#FF9BBC6F"
+        android:strokeWidth="3"
+        android:pathData="M56,74 H184 Q196,74 196,86 V158 Q196,170 184,170 H56 Q44,170 44,158 V86 Q44,74 56,74 Z" />
+
+    <!-- Digital clock bars preview -->
+    <path
+        android:fillColor="#FFC5DF9B"
+        android:pathData="M78,36 H162 V56 H78 Z" />
+
+    <!-- Pixel Digimon silhouette centered inside LCD -->
+    <path
+        android:fillColor="#FF9BBC6F"
+        android:pathData="M104,92 H114 V98 H126 V92 H136 V104 H142 V120 H136 V136 H128 V142 H122 V136 H118 V142 H112 V136 H104 V120 H98 V104 H104 Z M108,106 V114 H114 V106 Z M126,106 V114 H132 V106 Z" />
+
+    <!-- Bottom fitness pill -->
+    <path
+        android:fillColor="#FF9BBC6F"
+        android:pathData="M88,186 H152 V202 H88 Z" />
+</vector>

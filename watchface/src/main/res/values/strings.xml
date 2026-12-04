@@ -1,0 +1,8 @@
+<resources>
+    <string name="watch_face_name">DigiVPet 90s</string>
+    <string name="theme_label">LCD Color Theme</string>
+    <string name="theme_olive_lcd">90s Olive LCD</string>
+    <string name="theme_cyber_cyan">Cyber Cyan</string>
+    <string name="theme_crest_amber">Crest Amber</string>
+    <string name="show_step_ring_label">Show Step Ring</string>
+</resources>
